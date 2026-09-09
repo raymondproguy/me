@@ -1,0 +1,22 @@
+---
+title: "I stopped reaching for abstraction before it was earned"
+slug: "abstraction-before-its-earned"
+date: "2025-09-18"
+category: "Development"
+tags: ["design", "lessons"]
+excerpt: "I used to add interfaces and configuration layers before a project needed them. Waiting for the second or third real use case changed how I write code."
+featured: false
+published: true
+---
+
+For a long time, my default instinct on a new project was to build the flexible version first: an interface instead of a concrete implementation, a configuration object instead of a hardcoded value, a plugin system instead of a single behavior.
+
+Most of that flexibility went unused. Worse, it made the actual behavior of the code harder to find, buried under a layer built for a future that hadn't arrived yet.
+
+## What changed my mind
+
+Working on Devkitsudo, I kept building generic, configurable versions of small scripts before I had a second real use case for the configuration. The generic version was slower to write, harder to read, and in most cases only ever ran with one configuration anyway.
+
+## The rule I use now
+
+Build the concrete version first. Wait until I need the same flexibility a second or third time, with a real, specific reason, before introducing an abstraction for it. It's a smaller rule than it sounds like, but it's changed how quickly I can actually finish things.

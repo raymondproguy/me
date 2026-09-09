@@ -1,0 +1,24 @@
+---
+title: "Why I paused ViralMeter instead of shipping it half validated"
+slug: "viralmeter-paused-experiment"
+date: "2024-08-12"
+category: "Experiments"
+tags: ["experiments", "data"]
+excerpt: "The data pipeline worked. The estimation model didn't have enough validation behind it to stand by. Here's why I paused instead of shipping anyway."
+featured: false
+published: true
+---
+
+ViralMeter was an experiment in estimating engagement patterns from public post metadata. The data pipeline came together faster than expected. The estimation model is where things stalled.
+
+## Where it stalled
+
+I had a model producing plausible-looking numbers, but "plausible-looking" isn't the same as validated. I didn't have a reliable way to check the estimates against real outcomes at the scale that would make me trust them.
+
+## Why I paused instead of shipping
+
+It would have been easy to ship a confident-looking dashboard built on a model I didn't actually trust yet. I'd rather leave a project visibly paused than quietly ship something I can't stand behind.
+
+## Where it stands
+
+The repository is public as a snapshot of the experiment, not a finished tool. I may come back to the validation problem later. For now it's an honest paused project rather than a rushed finished one.

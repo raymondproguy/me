@@ -1,0 +1,26 @@
+---
+title: "The deployment mistake that took a weekend to find"
+slug: "deployment-mistake-weekend"
+date: "2025-02-03"
+category: "Lessons"
+tags: ["deployment", "infrastructure", "lessons"]
+excerpt: "I shipped a project without understanding how its host handled restarts. It went down over a weekend, and I found out from an error, not a dashboard."
+featured: true
+published: true
+---
+
+Early in one of my first hosted projects, I pushed a deployment on a Friday afternoon without fully understanding how the hosting platform handled process restarts. By Saturday, the app was down. I found out from a user's email, not a monitoring dashboard, because I hadn't set one up either.
+
+## What actually went wrong
+
+The application held some short-lived state in memory that I assumed would persist across the platform's routine restarts. It didn't. Every restart quietly wiped that state, which was fine most of the time and catastrophic exactly when a restart happened mid-operation.
+
+## What I changed afterward
+
+- Read the hosting platform's documentation on process lifecycle before deploying anything else to it, not after
+- Moved short-lived state out of memory and into a store that survives restarts
+- Added basic uptime monitoring, embarrassingly, for the first time
+
+## The actual lesson
+
+The mistake wasn't technical, it was procedural. I deployed something to production without understanding the environment it was running in well enough to know what could go wrong. Reading the infrastructure documentation before shipping, not after something breaks, is a habit that took a bad weekend to build.
