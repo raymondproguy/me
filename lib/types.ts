@@ -1,11 +1,4 @@
-export type ProjectCategory =
-  | "Featured"
-  | "Open Source"
-  | "Developer Tools"
-  | "APIs"
-  | "Web Applications"
-  | "Experiments"
-  | "Other";
+export type ProjectCategory = "Open Source" | "Web Applications" | "Other";
 
 export type ProjectStatus = "Active" | "Maintained" | "Experimental" | "Paused" | "Archived";
 
@@ -20,10 +13,11 @@ export type ProjectFrontmatter = {
   github: string | null;
   live: string | null;
   docs: string | null;
-  date: string | null;
   featured: boolean;
-  logo: string | null;
+  /** Optional. Path under /public, e.g. "/images/projects/typebook.png". Nothing renders when null. */
   screenshot: string | null;
+  /** Lower numbers come first. */
+  order: number;
   published: boolean;
 };
 
@@ -31,44 +25,19 @@ export type Project = ProjectFrontmatter & {
   content: string;
 };
 
-export type PostFrontmatter = {
+export type NoteCategory = "Overview" | "Engine" | "API" | "CLI" | "SDK" | "Design";
+
+export type NoteFrontmatter = {
   title: string;
   slug: string;
-  date: string;
-  author: string;
-  tags: string[];
-  image: string | null;
+  category: NoteCategory;
   excerpt: string;
-  published: boolean;
-  featured: boolean;
-  project: string | null;
-};
-
-export type Post = PostFrontmatter & {
-  content: string;
-};
-
-export type WritingCategory =
-  | "CrydenSync"
-  | "Development"
-  | "Lessons"
-  | "Projects"
-  | "Open Source"
-  | "Notes"
-  | "Experiments";
-
-export type WritingFrontmatter = {
-  title: string;
-  slug: string;
-  date: string;
-  category: WritingCategory;
-  tags: string[];
-  excerpt: string;
-  featured: boolean;
+  /** Lower numbers come first. */
+  order: number;
   published: boolean;
 };
 
-export type WritingArticle = WritingFrontmatter & {
+export type Note = NoteFrontmatter & {
   content: string;
   readingTime: string;
 };

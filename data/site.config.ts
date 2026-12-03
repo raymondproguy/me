@@ -1,98 +1,74 @@
 /**
- * Central site configuration.
- *
- * This is the single source of truth for identity, social links, and
- * contact information. Nothing in this file has been fabricated.
- *
- * Any value wrapped as a CONFIGURE_* placeholder means the real value
- * is not yet known. Replace it before deploying. Set a link's `url`
- * to `null` to hide it from the UI entirely instead of publishing a
- * placeholder link.
+ * Central site configuration: identity, links and contact details.
+ * Every value here is real. A link set to `null` is hidden from the UI.
  */
 
 export type SocialLink = {
   label: string;
   /** Platform id, used to pick an icon. */
-  id:
-    | "x"
-    | "instagram"
-    | "linkedin"
-    | "tiktok"
-    | "discord"
-    | "github"
-    | "docs"
-    | "email"
-    | "rss";
+  id: "linkedin" | "github" | "docs" | "email" | "rss" | "x" | "instagram" | "tiktok" | "discord";
   url: string | null;
-  /** Shown next to the link where relevant, e.g. "@handle" */
   handle?: string;
 };
 
 export const siteConfig = {
   name: "Raymond Nicholas",
   shortName: "Raymond",
-  identity: "Software Developer, Builder & Open Source Maintainer",
-  tagline: "Creator and Maintainer of CrydenSync",
+  identity: "Backend Developer",
+  tagline: "Founder of CrydenSync, open-source identity and authentication infrastructure",
+  location: "Otukpo, Benue State, Nigeria",
+  status: "Open to backend software engineering internships",
 
-  /** Base URL of the deployed site. Update before going live. */
-  url: "https://CONFIGURE_SITE_URL.example",
+  /**
+   * Base URL of the deployed site. Set NEXT_PUBLIC_SITE_URL in your host's
+   * environment once you have a domain; Vercel's production URL is used otherwise.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   description:
-    "The personal site and workshop of Raymond Nicholas — a software developer building, maintaining, and writing about real projects, including CrydenSync.",
+    "Raymond Nicholas is a backend developer from Nigeria and the founder of CrydenSync, an open-source, vendor-free identity and authentication ecosystem.",
 
-  /** Contact email. Left null until a real address is provided. */
-  email: null as string | null,
-
-  images: {
-    profile: null as string | null,
-    cover: null as string | null,
-  },
+  email: "raymondproguy@gmail.com",
 
   intro: [
-    "I write software, mostly the parts other developers don't see: APIs, command line tools, the plumbing that makes an application actually work.",
-    "Most of what I build starts as a small, personal itch. Some of it turns into something I keep maintaining for years. Some of it breaks in production, teaches me something, and gets rewritten or shelved. Both outcomes end up here.",
-    "Right now most of my time goes into CrydenSync, an open source project I created and still maintain, along with a handful of smaller tools and experiments in the workshop below.",
+    "I build backend systems, mostly the parts users never see: authentication, sessions, APIs and the command-line tools that operate them.",
+    "I founded CrydenSync, an open-source identity and authentication ecosystem you host yourself. It has a Go engine, an HTTP API, a JavaScript/TypeScript SDK, an admin CLI, a demo app and documentation.",
+    "I am a student at Benue State Polytechnic and in the learn2earn.ng and talentnation.ai bootcamp, and I am looking for a backend software engineering internship.",
   ],
 } as const;
 
 export const socialLinks: SocialLink[] = [
-  { id: "github", label: "GitHub", url: "https://github.com/CONFIGURE_GITHUB" },
-  { id: "x", label: "X", url: "https://x.com/CONFIGURE_X" },
-  { id: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/CONFIGURE_LINKEDIN" },
-  { id: "instagram", label: "Instagram", url: "https://instagram.com/CONFIGURE_INSTAGRAM" },
-  { id: "tiktok", label: "TikTok", url: "https://tiktok.com/@CONFIGURE_TIKTOK" },
-  { id: "discord", label: "Discord", url: "https://discord.gg/CONFIGURE_DISCORD" },
+  { id: "github", label: "GitHub", url: "https://github.com/raymondproguy", handle: "raymondproguy" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/raymond-nicholas-218ba2359",
+  },
 ];
 
-/** Links specific to the CrydenSync project, shown alongside the personal socials. */
+/** Links specific to the CrydenSync project. */
 export const crydenSyncLinks: SocialLink[] = [
-  { id: "github", label: "CrydenSync on GitHub", url: "https://github.com/CONFIGURE_CRYDENSYNC_GITHUB" },
-  { id: "docs", label: "CrydenSync Documentation", url: "https://CONFIGURE_CRYDENSYNC_DOCS.example" },
-];
-
-export const contactLinks: SocialLink[] = [
-  { id: "email", label: "Email", url: siteConfig.email },
-  { id: "x", label: "X", url: socialLinks.find((s) => s.id === "x")?.url ?? null },
-  { id: "linkedin", label: "LinkedIn", url: socialLinks.find((s) => s.id === "linkedin")?.url ?? null },
-  { id: "github", label: "GitHub", url: socialLinks.find((s) => s.id === "github")?.url ?? null },
-  { id: "discord", label: "Discord", url: socialLinks.find((s) => s.id === "discord")?.url ?? null },
+  { id: "github", label: "GitHub", url: "https://github.com/crydensync" },
+  { id: "docs", label: "Documentation", url: "https://crydensync-docs.vercel.app" },
 ];
 
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/writing" },
   { label: "CrydenSync", href: "/crydensync" },
-  { label: "Now", href: "/now" },
+  { label: "Notes", href: "/notes" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const footerLinks = {
   site: [
     { label: "Projects", href: "/projects" },
-    { label: "Writing", href: "/writing" },
-    { label: "Journal", href: "/posts" },
-    { label: "Now", href: "/now" },
-    { label: "Uses", href: "/uses" },
+    { label: "Notes", href: "/notes" },
+    { label: "Contact", href: "/#contact" },
   ],
   crydensync: [
     { label: "Overview", href: "/crydensync" },

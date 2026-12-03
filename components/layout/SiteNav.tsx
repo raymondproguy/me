@@ -119,9 +119,6 @@ export function SiteNav() {
               {link.label}
             </Link>
           ))}
-          <Link href="/uses" onClick={() => setMobileOpen(false)} className="py-3 text-base text-(--color-fg-muted)">
-            Uses
-          </Link>
         </nav>
       </div>
 

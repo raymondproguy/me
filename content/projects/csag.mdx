@@ -1,0 +1,53 @@
+---
+name: "CSAG"
+slug: "csag"
+description: "A self-hosted HTTP API over the Cryden engine, so apps in any language get the same authentication over plain REST."
+category: "Open Source"
+status: "Active"
+technologies: ["Go", "PostgreSQL", "SQLite", "Docker"]
+role: "Founder and maintainer"
+github: "https://github.com/crydensync/csag"
+live: null
+docs: "https://crydensync-docs.vercel.app"
+featured: true
+screenshot: null
+order: 2
+published: true
+---
+
+## What it is
+
+CSAG wraps Cryden in a versioned REST API under `/v1`. You deploy your own instance next to your own database. It is not a shared, hosted service.
+
+## Run it
+
+```bash
+go install github.com/crydensync/csag@latest
+csag env > .env
+csag
+```
+
+Or with Docker, which needs no Go toolchain:
+
+```bash
+docker run --env-file .env -p 8080:8080 ghcr.io/crydensync/csag:latest
+```
+
+Migrations are compiled into the binary and applied on boot, so there is no separate migration step.
+
+## What it covers
+
+- Signup, login, refresh, sessions, password change and email change
+- TOTP, passkeys, recovery codes and magic links
+- OAuth with Google, GitHub, Microsoft, Discord, GitLab and Apple
+- API keys for machine-to-machine auth
+- An admin console for operators, plus read-only digest, support and tuning helpers
+- Per-IP edge rate limiting on top of the engine's own limits
+
+## Two backends
+
+Set `DATABASE_URL` for Postgres, which supports everything including the admin console, or `SQLITE_PATH` for core auth on a single file. Setting both, or neither, is a startup error on purpose.
+
+## Responses
+
+Every response uses one envelope: `{"data": ...}` on success and `{"error": {"code", "message"}}` on failure. When an account has a confirmed second factor, a correct password is not enough, and login answers with a pending token and the list of enrolled methods.

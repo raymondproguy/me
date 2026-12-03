@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     types: {
-      "application/rss+xml": "/writing/rss.xml",
+      "application/rss+xml": "/notes/rss.xml",
     },
   },
 };

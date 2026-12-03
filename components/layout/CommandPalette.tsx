@@ -8,12 +8,10 @@ type Item = { label: string; href: string; hint?: string };
 
 const items: Item[] = [
   { label: "Home", href: "/", hint: "Profile" },
-  { label: "Workshop", href: "/projects", hint: "Projects" },
-  { label: "Writing", href: "/writing", hint: "Articles" },
+  { label: "Projects", href: "/projects", hint: "Work" },
   { label: "CrydenSync", href: "/crydensync", hint: "Ecosystem" },
-  { label: "CrydenSync Journal", href: "/posts", hint: "Build log" },
-  { label: "Now", href: "/now", hint: "Currently" },
-  { label: "Uses", href: "/uses", hint: "Setup" },
+  { label: "Notes", href: "/notes", hint: "Reference" },
+  { label: "Contact", href: "/#contact", hint: "Email, GitHub, LinkedIn" },
 ];
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {

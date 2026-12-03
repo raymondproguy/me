@@ -1,0 +1,42 @@
+---
+name: "CSAX"
+slug: "csax"
+description: "The admin command line for CrydenSync: manage users, sessions and audit logs from the terminal."
+category: "Open Source"
+status: "Active"
+technologies: ["Go", "PostgreSQL"]
+role: "Founder and maintainer"
+github: "https://github.com/crydensync/csax"
+live: null
+docs: "https://crydensync-docs.vercel.app"
+featured: true
+screenshot: null
+order: 3
+published: true
+---
+
+## What it is
+
+CSAX is for the developers and operators who run a CrydenSync-backed app, the way `psql` is for a database. It is not for the app's own users.
+
+```bash
+go install github.com/crydensync/csax@latest
+csax config init
+```
+
+## What it does
+
+- Look up users, list sessions, revoke one session or all of them
+- Read a user's audit trail, or search events across all users
+- Run and track migrations
+- `csax doctor` for one health check across the database, migrations, AI config and OAuth config
+- A plain-English weekly digest, a "why can't this user log in" diagnosis and config tuning suggestions
+- Manage and test OAuth providers before a real user hits them
+
+## Two modes
+
+By default CSAX talks straight to Postgres. Set `CSAX_API_URL` and it talks to a deployed CSAG instead, so an operator can manage a deployment without ever holding the database URL.
+
+## Read-only by design
+
+The AI-assisted commands only look and report. They never lock an account, revoke a session or change a setting. A person runs any change as a separate command. Emails and IPs are replaced with placeholders before anything goes to an AI provider, and the unredacted data is only printed to your own terminal.

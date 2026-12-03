@@ -1,78 +1,64 @@
 import Link from "next/link";
-import { siteConfig, socialLinks, crydenSyncLinks } from "@/data/site.config";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { siteConfig, socialLinks } from "@/data/site.config";
+import { Avatar } from "@/components/ui/Avatar";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { getProfileImage } from "@/lib/profile";
 
 export function ProfileHeader() {
+  const photo = getProfileImage();
+
   return (
-    <div>
-      <Placeholder
-        src={siteConfig.images.cover}
-        alt="Cover image"
-        kind="cover"
-        rounded="rounded-none"
-        className="h-40 w-full sm:h-56"
+    <header className="relative overflow-hidden border-b border-(--color-border)">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-60"
+        style={{
+          background:
+            "radial-gradient(60% 80% at 85% 0%, rgba(198,139,79,0.13) 0%, rgba(198,139,79,0) 70%)",
+        }}
+        aria-hidden
       />
+      <div className="relative mx-auto max-w-5xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-20">
+        <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-(--color-good)/30 bg-(--color-good)/10 px-3 py-1 text-xs font-medium text-(--color-good)">
+              <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+              {siteConfig.status}
+            </p>
+            <h1 className="mt-5 font-(family-name:--font-serif) text-4xl leading-tight text-(--color-fg) sm:text-5xl">
+              {siteConfig.name}
+            </h1>
+            <p className="mt-2 text-lg text-(--color-fg-muted)">{siteConfig.identity}</p>
+            <p className="mt-1 text-sm text-(--color-accent)">{siteConfig.tagline}</p>
+            <p className="mt-1 text-sm text-(--color-fg-faint)">{siteConfig.location}</p>
 
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="-mt-12 sm:-mt-14">
-          <Placeholder
-            src={siteConfig.images.profile}
-            alt={siteConfig.name}
-            kind="profile"
-            rounded="rounded-full"
-            className="h-24 w-24 border-4 border-(--color-bg) sm:h-28 sm:w-28"
-          />
-        </div>
-
-        <div className="mt-5">
-          <h1 className="font-(family-name:--font-serif) text-3xl text-(--color-fg) sm:text-4xl">
-            {siteConfig.name}
-          </h1>
-          <p className="mt-1.5 text-(--color-fg-muted)">{siteConfig.identity}</p>
-          <p className="mt-0.5 text-sm text-(--color-accent)">{siteConfig.tagline}</p>
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          {socialLinks
-            .filter((l) => l.url)
-            .map((l) => (
+            <div className="mt-7 flex flex-wrap gap-2.5">
               <Link
-                key={l.id}
-                href={l.url!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-fg-muted) transition-colors hover:border-(--color-border-strong) hover:text-(--color-fg)"
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-2 rounded-md bg-(--color-fg) px-4 py-2 text-sm font-medium text-(--color-bg) transition-colors hover:bg-(--color-accent-fg)"
               >
-                <SocialIcon id={l.id} className="h-4 w-4" />
-                {l.label}
+                <SocialIcon id="email" className="h-4 w-4" />
+                Email me
               </Link>
-            ))}
-        </div>
+              {socialLinks
+                .filter((l) => l.url)
+                .map((l) => (
+                  <Link
+                    key={l.id}
+                    href={l.url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-(--color-border-strong) px-4 py-2 text-sm text-(--color-fg) transition-colors hover:border-(--color-accent) hover:text-(--color-accent)"
+                  >
+                    <SocialIcon id={l.id} className="h-4 w-4" />
+                    {l.label}
+                  </Link>
+                ))}
+            </div>
+          </div>
 
-        <div className="mt-4 flex flex-wrap gap-2.5">
-          <Link
-            href="/crydensync"
-            className="flex items-center gap-2 rounded-md bg-(--color-bg-raised) px-3 py-1.5 text-sm text-(--color-fg) ring-1 ring-(--color-border-strong) transition-colors hover:ring-(--color-accent)"
-          >
-            CrydenSync Project
-          </Link>
-          {crydenSyncLinks
-            .filter((l) => l.url)
-            .map((l) => (
-              <Link
-                key={l.id}
-                href={l.url!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-md border border-(--color-border) px-3 py-1.5 text-sm text-(--color-fg-muted) transition-colors hover:border-(--color-border-strong) hover:text-(--color-fg)"
-              >
-                <SocialIcon id={l.id} className="h-4 w-4" />
-                {l.label}
-              </Link>
-            ))}
+          <Avatar src={photo} name={siteConfig.name} className="h-28 w-28 shrink-0 sm:h-40 sm:w-40" sizes="160px" />
         </div>
       </div>
-    </div>
+    </header>
   );
 }

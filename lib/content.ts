@@ -2,19 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
-import type {
-  Project,
-  ProjectFrontmatter,
-  Post,
-  PostFrontmatter,
-  WritingArticle,
-  WritingFrontmatter,
-} from "./types";
+import type { Project, ProjectFrontmatter, Note, NoteFrontmatter } from "./types";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
 function readCollection<T extends Record<string, unknown>>(
-  collection: "projects" | "posts" | "writing"
+  collection: "projects" | "notes"
 ): { frontmatter: T; content: string; slug: string }[] {
   const dir = path.join(CONTENT_DIR, collection);
   if (!fs.existsSync(dir)) return [];
@@ -33,11 +26,7 @@ function readCollection<T extends Record<string, unknown>>(
   });
 }
 
-function byDateDesc<T extends { date: string | null }>(a: T, b: T) {
-  const aTime = a.date ? new Date(a.date).getTime() : 0;
-  const bTime = b.date ? new Date(b.date).getTime() : 0;
-  return bTime - aTime;
-}
+const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
 
 /* ---------------------------- Projects ---------------------------- */
 
@@ -49,10 +38,9 @@ const projectDefaults: Omit<ProjectFrontmatter, "name" | "slug" | "description">
   github: null,
   live: null,
   docs: null,
-  date: null,
   featured: false,
-  logo: null,
   screenshot: null,
+  order: 100,
   published: true,
 };
 
@@ -63,7 +51,7 @@ export function getAllProjects(): Project[] {
     slug,
     content,
   }));
-  return items.filter((p) => p.published).sort(byDateDesc);
+  return items.filter((p) => p.published).sort(byOrder);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
@@ -74,93 +62,34 @@ export function getFeaturedProjects(): Project[] {
   return getAllProjects().filter((p) => p.featured);
 }
 
-export function getProjectsByCategory(category: string): Project[] {
-  return getAllProjects().filter((p) => p.category === category);
-}
+/* ------------------------------ Notes ------------------------------ */
 
-/* ------------------------------ Posts ------------------------------ */
-
-const postDefaults: Omit<PostFrontmatter, "title" | "slug" | "date" | "excerpt"> = {
-  author: "Raymond Nicholas",
-  tags: [],
-  image: null,
-  published: true,
-  featured: false,
-  project: "CrydenSync",
-};
-
-export function getAllPosts(): Post[] {
-  const items = readCollection<PostFrontmatter>("posts").map(({ frontmatter, content, slug }) => ({
-    ...postDefaults,
-    ...frontmatter,
-    slug,
-    content,
-  }));
-  return items.filter((p) => p.published).sort(byDateDesc);
-}
-
-export function getPostBySlug(slug: string): Post | undefined {
-  return getAllPosts().find((p) => p.slug === slug);
-}
-
-export function getAdjacentPosts(slug: string): { prev: Post | null; next: Post | null } {
-  const all = getAllPosts();
-  const index = all.findIndex((p) => p.slug === slug);
-  if (index === -1) return { prev: null, next: null };
-  return {
-    prev: index < all.length - 1 ? all[index + 1] : null,
-    next: index > 0 ? all[index - 1] : null,
-  };
-}
-
-export function getRelatedPosts(slug: string, limit = 3): Post[] {
-  const all = getAllPosts();
-  const current = all.find((p) => p.slug === slug);
-  if (!current) return [];
-  return all
-    .filter((p) => p.slug !== slug)
-    .filter((p) => p.tags.some((t) => current.tags.includes(t)))
-    .slice(0, limit);
-}
-
-/* ----------------------------- Writing ----------------------------- */
-
-const writingDefaults: Omit<WritingFrontmatter, "title" | "slug" | "date" | "excerpt" | "category"> = {
-  tags: [],
-  featured: false,
+const noteDefaults: Omit<NoteFrontmatter, "title" | "slug" | "excerpt" | "category"> = {
+  order: 100,
   published: true,
 };
 
-export function getAllWriting(): WritingArticle[] {
-  const items = readCollection<WritingFrontmatter>("writing").map(({ frontmatter, content, slug }) => ({
-    ...writingDefaults,
+export function getAllNotes(): Note[] {
+  const items = readCollection<NoteFrontmatter>("notes").map(({ frontmatter, content, slug }) => ({
+    ...noteDefaults,
     ...frontmatter,
     slug,
     content,
     readingTime: readingTime(content).text,
   }));
-  return items.filter((a) => a.published).sort(byDateDesc);
+  return items.filter((n) => n.published).sort(byOrder);
 }
 
-export function getWritingBySlug(slug: string): WritingArticle | undefined {
-  return getAllWriting().find((a) => a.slug === slug);
+export function getNoteBySlug(slug: string): Note | undefined {
+  return getAllNotes().find((n) => n.slug === slug);
 }
 
-export function getFeaturedWriting(): WritingArticle[] {
-  return getAllWriting().filter((a) => a.featured);
-}
-
-export function getRelatedWriting(slug: string, limit = 3): WritingArticle[] {
-  const all = getAllWriting();
-  const current = all.find((a) => a.slug === slug);
-  if (!current) return [];
-  return all
-    .filter((a) => a.slug !== slug)
-    .filter((a) => a.category === current.category || a.tags.some((t) => current.tags.includes(t)))
-    .slice(0, limit);
-}
-
-export function getAllWritingTags(): string[] {
-  const all = getAllWriting();
-  return Array.from(new Set(all.flatMap((a) => a.tags))).sort();
+export function getAdjacentNotes(slug: string): { prev: Note | null; next: Note | null } {
+  const all = getAllNotes();
+  const index = all.findIndex((n) => n.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? all[index - 1] : null,
+    next: index < all.length - 1 ? all[index + 1] : null,
+  };
 }

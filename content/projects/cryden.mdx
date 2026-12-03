@@ -1,0 +1,58 @@
+---
+name: "Cryden"
+slug: "cryden"
+description: "The Go authentication engine at the core of CrydenSync. Import it, configure it, own your users."
+category: "Open Source"
+status: "Active"
+technologies: ["Go", "PostgreSQL", "SQLite"]
+role: "Founder and maintainer"
+github: "https://github.com/crydensync/cryden"
+live: null
+docs: "https://crydensync-docs.vercel.app"
+featured: true
+screenshot: null
+order: 1
+published: true
+---
+
+## What it is
+
+Cryden is an embeddable, framework-agnostic authentication engine for Go. It is a library, not a service. Your users, sessions and audit logs stay in your own database.
+
+```bash
+go get github.com/crydensync/cryden/v2
+```
+
+## What it does
+
+- Signup, login and logout, for one session or all of them
+- Short-lived JWT access tokens and opaque refresh tokens that rotate, with reuse detection that revokes the whole session family
+- Database-backed account lockout, so it survives restarts and works across instances
+- Password change, account deletion and email change with confirmation before effect
+- Two-factor with TOTP and passkeys (WebAuthn), recovery codes and magic-link login
+- OAuth login and signup, with explicit handling of account collisions instead of silent linking
+- Report-only login anomaly and credential-stuffing detection
+- Postgres and SQLite storage behind the same interfaces
+
+## Quickstart
+
+Runs with the in-memory store, so there is nothing to set up.
+
+```go
+engine, err := cryden.New(cryden.Config{
+	JWTSecret: os.Getenv("JWT_SECRET"),
+	Users:     memory.NewUserStore(),
+	Sessions:  memory.NewSessionStore(),
+	Audit:     memory.NewAuditStore(),
+})
+
+user, err := cryden.SignUp(ctx, engine, "proguy@example.com", "Pass@2026", "1.2.3.4")
+tokens, err := cryden.Login(ctx, engine, "proguy@example.com", "Pass@2026", "1.2.3.4", "some-user-agent")
+userID, err := cryden.VerifyToken(engine, tokens.AccessToken)
+```
+
+Swap `store/memory` for `store/postgres` or `store/sqlite` when you are ready. Nothing else changes.
+
+## Design
+
+The engine has no HTTP concepts at all: no request objects, no cookies, no headers. That is why it can sit under an HTTP API, a CLI or any other caller. It never phones home.

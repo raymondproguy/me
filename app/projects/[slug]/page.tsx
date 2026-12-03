@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { getAllProjects, getProjectBySlug } from "@/lib/content";
 import { Container } from "@/components/ui/primitives";
 import { StatusDot, Tag } from "@/components/ui/primitives";
-import { Placeholder } from "@/components/ui/Placeholder";
+import Image from "next/image";
+import { Terminal } from "@/components/ui/Terminal";
+import { projectDemos } from "@/data/demos";
 import { MarkdownContent } from "@/components/MarkdownContent";
-import { formatDate } from "@/lib/format";
 
 export function generateStaticParams() {
   return getAllProjects().map((p) => ({ slug: p.slug }));
@@ -34,17 +35,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="pb-20">
-      <Placeholder
-        src={project.screenshot}
-        alt={`${project.name} screenshot`}
-        kind="project"
-        rounded="rounded-none"
-        className="h-56 w-full sm:h-72"
-      />
+      {project.screenshot && (
+        <div className="relative h-56 w-full border-b border-(--color-border) sm:h-72">
+          <Image
+            src={project.screenshot}
+            alt={`${project.name} screenshot`}
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover"
+          />
+        </div>
+      )}
 
-      <Container className="pt-8">
+      <Container className="pt-12">
         <Link href="/projects" className="text-sm text-(--color-fg-muted) hover:text-(--color-fg)">
-          ← Workshop
+          ← Projects
         </Link>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -63,12 +69,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <dl className="mt-6 grid max-w-md grid-cols-2 gap-y-3 text-sm">
           <dt className="text-(--color-fg-faint)">Role</dt>
           <dd className="text-(--color-fg-muted)">{project.role}</dd>
-          {project.date && (
-            <>
-              <dt className="text-(--color-fg-faint)">Started</dt>
-              <dd className="text-(--color-fg-muted)">{formatDate(project.date)}</dd>
-            </>
-          )}
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               rel="noopener noreferrer"
               className="rounded-md border border-(--color-border-strong) px-4 py-2 text-sm text-(--color-fg) hover:border-(--color-accent) hover:text-(--color-accent)"
             >
-              Source
+              Source code
             </Link>
           )}
           {project.live && (
@@ -103,6 +103,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </Link>
           )}
         </div>
+
+        {projectDemos[project.slug] && (
+          <div className="mt-10 max-w-2xl">
+            <Terminal demo={projectDemos[project.slug]} />
+          </div>
+        )}
 
         <div className="mt-12 max-w-2xl">
           <MarkdownContent source={project.content} />

@@ -1,0 +1,38 @@
+---
+name: "Typebook"
+slug: "typebook"
+description: "A Google Keep-style notes app built to exercise every CrydenSync feature end to end, in a real deployment."
+category: "Open Source"
+status: "Active"
+technologies: ["Go", "React", "Vite", "PostgreSQL"]
+role: "Founder and maintainer"
+github: "https://github.com/crydensync/typebook"
+live: "https://typebook-pi.vercel.app"
+docs: null
+featured: true
+screenshot: null
+order: 5
+published: true
+---
+
+## What it is
+
+Typebook is the reference app that proves the auth stack works outside unit tests. The frontend runs on Vercel and the backend on Railway.
+
+## What it exercises
+
+- Sign up, log in and token verification
+- Silent refresh on a 401, then retry
+- Active sessions in Settings, with revoke
+- Logout and logout everywhere
+- Change password, which signs you out of every session
+- Email change through a confirmation link
+- Account deletion, with sessions and notes cleaned up
+
+## Stack
+
+A Go `net/http` backend that wraps Cryden and a small notes domain, and a React and Vite frontend with light and dark themes.
+
+## Honest limits
+
+It is a demo, not a template for production auth. Tokens live in `localStorage` for simplicity, and email falls back to logging the link to the console when no email provider is configured.

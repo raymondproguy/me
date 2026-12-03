@@ -1,25 +1,29 @@
 import Link from "next/link";
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
-import { Section, SectionHeading, Eyebrow, ButtonLink } from "@/components/ui/primitives";
+import { Section, SectionHeading, ButtonLink } from "@/components/ui/primitives";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { JournalPostCard } from "@/components/journal/JournalPostCard";
-import { WritingCard } from "@/components/writing/WritingCard";
-import { JourneySection } from "@/components/journey/JourneySection";
-import { getFeaturedProjects, getAllPosts, getFeaturedWriting } from "@/lib/content";
-import { nowPage } from "@/data/now";
-import { siteConfig } from "@/data/site.config";
-import { crydenSyncComponents } from "@/data/crydensync";
+import { NoteCard } from "@/components/notes/NoteCard";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { getFeaturedProjects, getAllNotes } from "@/lib/content";
+import { siteConfig, socialLinks, crydenSyncLinks } from "@/data/site.config";
+import { principles } from "@/data/crydensync";
+
+const skills: { label: string; items: string[] }[] = [
+  { label: "Languages", items: ["Go", "JavaScript", "TypeScript", "HTML and CSS (basics)"] },
+  { label: "Databases", items: ["PostgreSQL", "MongoDB"] },
+  { label: "Systems and deployment", items: ["Linux", "Vercel", "Railway", "pxxl.app"] },
+  { label: "Backend focus", items: ["Authentication", "Sessions and tokens", "HTTP APIs", "Command-line tools"] },
+];
 
 export default function HomePage() {
-  const featuredProjects = getFeaturedProjects().slice(0, 4);
-  const latestPosts = getAllPosts().slice(0, 3);
-  const featuredWriting = getFeaturedWriting().slice(0, 3);
+  const featured = getFeaturedProjects().slice(0, 4);
+  const notes = getAllNotes().slice(0, 4);
 
   return (
     <>
       <ProfileHeader />
 
-      <Section className="pt-12 sm:pt-14">
+      <Section className="py-14 sm:py-16">
         <div className="max-w-2xl space-y-5 text-[15px] leading-relaxed text-(--color-fg-muted) sm:text-base">
           {siteConfig.intro.map((p, i) => (
             <p key={i}>{p}</p>
@@ -27,31 +31,18 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section className="border-t border-(--color-border) pt-14">
-        <Eyebrow>Right now</Eyebrow>
-        <div className="grid gap-8 sm:grid-cols-2">
-          <NowBlock title="Building" items={nowPage.building} />
-          <NowBlock title="Learning" items={nowPage.learning} />
-        </div>
-        <p className="mt-6">
-          <Link href="/now" className="text-sm text-(--color-accent) hover:underline">
-            See the full now page →
-          </Link>
-        </p>
-      </Section>
-
       <Section className="border-t border-(--color-border)">
         <SectionHeading
           title="Featured work"
-          description="A few of the projects in the workshop, chosen because they represent different sides of how I build."
+          description="The CrydenSync ecosystem, built in the open."
           action={
             <ButtonLink href="/projects" variant="secondary">
-              View the workshop
+              All projects
             </ButtonLink>
           }
         />
         <div className="grid gap-5 sm:grid-cols-2">
-          {featuredProjects.map((project) => (
+          {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
@@ -59,79 +50,116 @@ export default function HomePage() {
 
       <Section className="border-t border-(--color-border)">
         <SectionHeading
-          title="CrydenSync"
-          description="The open source project I created and maintain. An engine, a CLI, an API, and the documentation that ties them together."
+          title="How CrydenSync is built"
+          description="Three rules shared by every part of the ecosystem."
           action={
             <ButtonLink href="/crydensync" variant="secondary">
-              Explore the ecosystem
+              Explore CrydenSync
             </ButtonLink>
           }
         />
-        <div className="grid gap-3 sm:grid-cols-3">
-          {crydenSyncComponents.slice(0, 3).map((c) => (
-            <div key={c.name} className="rounded-lg border border-(--color-border) p-4">
-              <p className="text-xs tracking-wide text-(--color-fg-faint) uppercase">{c.kind}</p>
-              <p className="mt-1.5 text-(--color-fg)">{c.name}</p>
-              <p className="mt-1.5 text-sm text-(--color-fg-muted)">{c.description}</p>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {principles.map((p, i) => (
+            <div key={p.title} className="rounded-lg border border-(--color-border) p-5">
+              <p className="font-(family-name:--font-mono) text-xs text-(--color-accent)">0{i + 1}</p>
+              <h3 className="mt-2 text-(--color-fg)">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-(--color-fg-muted)">{p.body}</p>
             </div>
           ))}
         </div>
       </Section>
 
       <Section className="border-t border-(--color-border)">
-        <SectionHeading
-          title="CrydenSync Journal"
-          description="Short, unpolished updates from actually building CrydenSync."
-          action={
-            <ButtonLink href="/posts" variant="secondary">
-              Read the journal
-            </ButtonLink>
-          }
-        />
-        <div>
-          {latestPosts.map((post) => (
-            <JournalPostCard key={post.slug} post={post} />
+        <SectionHeading title="Skills" />
+        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {skills.map((group) => (
+            <div key={group.label}>
+              <dt className="text-xs font-medium tracking-[0.14em] text-(--color-fg-faint) uppercase">
+                {group.label}
+              </dt>
+              <dd className="mt-2 text-(--color-fg-muted)">{group.items.join(" · ")}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </Section>
 
       <Section className="border-t border-(--color-border)">
         <SectionHeading
-          title="Selected writing"
-          description="Longer, more considered notes on development, lessons, and the projects above."
+          title="Notes"
+          description="Short, plain notes on how CrydenSync works. The source of truth is the code on GitHub."
           action={
-            <ButtonLink href="/writing" variant="secondary">
-              All writing
+            <ButtonLink href="/notes" variant="secondary">
+              All notes
             </ButtonLink>
           }
         />
         <div>
-          {featuredWriting.map((article) => (
-            <WritingCard key={article.slug} article={article} />
+          {notes.map((note) => (
+            <NoteCard key={note.slug} note={note} />
           ))}
         </div>
       </Section>
 
-      <Section className="border-t border-(--color-border)">
-        <SectionHeading title="The journey" description="Not a highlight reel. What building things has actually looked like." />
-        <JourneySection />
+      <Section id="contact" className="border-t border-(--color-border)">
+        <SectionHeading
+          title="Contact"
+          description="Open to backend internships and to talking about CrydenSync."
+        />
+        <ul className="grid gap-3 sm:grid-cols-2">
+          <ContactRow href={`mailto:${siteConfig.email}`} id="email" label="Email" value={siteConfig.email} />
+          {socialLinks
+            .filter((l) => l.url)
+            .map((l) => (
+              <ContactRow key={l.id} href={l.url!} id={l.id} label={l.label} value={l.handle ?? "Profile"} external />
+            ))}
+          <ContactRow
+            href={crydenSyncLinks[1].url!}
+            id="docs"
+            label="CrydenSync docs"
+            value="crydensync-docs.vercel.app"
+            external
+          />
+        </ul>
+        <p className="mt-6 text-sm text-(--color-fg-faint)">
+          Based in {siteConfig.location}.{" "}
+          <Link href="/projects" className="text-(--color-accent) hover:underline">
+            See the projects
+          </Link>
+        </p>
       </Section>
     </>
   );
 }
 
-function NowBlock({ title, items }: { title: string; items: readonly { title: string; detail: string }[] }) {
+function ContactRow({
+  href,
+  id,
+  label,
+  value,
+  external,
+}: {
+  href: string;
+  id: "email" | "github" | "linkedin" | "docs" | "rss" | "x" | "instagram" | "tiktok" | "discord";
+  label: string;
+  value: string;
+  external?: boolean;
+}) {
+  const props = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <div>
-      <h3 className="font-(family-name:--font-serif) text-lg text-(--color-fg)">{title}</h3>
-      <ul className="mt-3 space-y-3">
-        {items.map((item) => (
-          <li key={item.title}>
-            <p className="text-sm text-(--color-fg)">{item.title}</p>
-            <p className="mt-0.5 text-sm text-(--color-fg-muted)">{item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <li>
+      <Link
+        href={href}
+        {...props}
+        className="flex items-center gap-4 rounded-lg border border-(--color-border) p-4 transition-colors hover:border-(--color-border-strong)"
+      >
+        <span className="flex h-9 w-9 items-center justify-center rounded-md bg-(--color-bg-raised-2) text-(--color-fg-muted)">
+          <SocialIcon id={id} className="h-4 w-4" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-xs text-(--color-fg-faint)">{label}</span>
+          <span className="block truncate text-sm text-(--color-fg)">{value}</span>
+        </span>
+      </Link>
+    </li>
   );
 }

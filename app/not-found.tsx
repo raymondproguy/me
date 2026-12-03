@@ -9,7 +9,7 @@ export default function NotFound() {
         Nothing built here yet
       </h1>
       <p className="mt-3 max-w-md text-(--color-fg-muted)">
-        This page doesn&apos;t exist, or it moved. Try the workshop, the journal, or head back home.
+        This page doesn&apos;t exist, or it moved. Try the projects, the notes, or head back home.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
@@ -22,7 +22,7 @@ export default function NotFound() {
           href="/projects"
           className="rounded-md border border-(--color-border-strong) px-4 py-2 text-sm text-(--color-fg) hover:border-(--color-accent) hover:text-(--color-accent)"
         >
-          Workshop
+          Projects
         </Link>
       </div>
     </Container>

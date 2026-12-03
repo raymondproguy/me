@@ -1,0 +1,42 @@
+---
+name: "JavaScript/TypeScript SDK"
+slug: "sdk-js"
+description: "A dependency-free client for the CSAG API with silent token refresh and typed errors."
+category: "Open Source"
+status: "Active"
+technologies: ["TypeScript", "JavaScript"]
+role: "Founder and maintainer"
+github: "https://github.com/crydensync/sdk-js"
+live: null
+docs: "https://crydensync-docs.vercel.app"
+featured: false
+screenshot: null
+order: 4
+published: true
+---
+
+## What it is
+
+`@crydensync/sdk` is a thin `fetch` wrapper that works in browsers and Node, with no dependencies.
+
+```bash
+npm install @crydensync/sdk
+```
+
+## Usage
+
+```ts
+import { Cryden, CrydenError } from "@crydensync/sdk";
+
+const cryden = new Cryden({ baseUrl: "https://auth.yourapp.com" });
+
+await cryden.login("devray@example.com", "SecurePass123!");
+const sessions = await cryden.listSessions();
+```
+
+## What it handles for you
+
+- Token storage: `localStorage` in a browser, memory elsewhere, or your own adapter
+- Silent refresh: on an expired access token it refreshes once and retries the request
+- Typed errors: `CrydenError.code` matches the API's error codes, such as `invalid_credentials`, `account_locked` and `rate_limited`
+- Honest behaviour: a failed refresh clears stored tokens, and `changePassword` clears them too because every session was revoked
