@@ -42,6 +42,15 @@ export const crydenSyncComponents: CrydenSyncComponent[] = [
     url: `${org}/sdk-js`,
   },
   {
+    kind: "SDK",
+    name: "Python SDK",
+    slug: "sdk-python",
+    description:
+      "A Python client for the HTTP API, the counterpart of the JavaScript/TypeScript SDK. In progress: clone it and run it locally.",
+    status: "Experimental",
+    url: null,
+  },
+  {
     kind: "CLI",
     name: "CSAX",
     slug: "csax",
@@ -53,8 +62,9 @@ export const crydenSyncComponents: CrydenSyncComponent[] = [
   {
     kind: "Admin UI",
     name: "CSAX+",
-    slug: null,
-    description: "A graphical counterpart to CSAX for teams that prefer a dashboard to a terminal.",
+    slug: "csax-plus",
+    description:
+      "A graphical counterpart to CSAX for teams that prefer a dashboard to a terminal. In progress: clone it and run it locally.",
     status: "Experimental",
     url: null,
   },

@@ -17,7 +17,7 @@ export default function ProjectsPage() {
   const all = getAllProjects();
 
   return (
-    <Section className="pt-14">
+    <Section className="pt-8 sm:pt-10">
       <Eyebrow>Projects</Eyebrow>
       <h1 className="font-(family-name:--font-serif) text-3xl text-(--color-fg) sm:text-4xl">Projects</h1>
       <p className="mt-3 max-w-xl text-(--color-fg-muted)">
@@ -29,11 +29,11 @@ export default function ProjectsPage() {
         const projects = all.filter((p) => p.category === group.category);
         if (projects.length === 0) return null;
         return (
-          <div key={group.category} className="mt-12">
+          <div key={group.category} className="mt-8">
             <h2 className="mb-5 text-xs font-medium tracking-[0.14em] text-(--color-fg-faint) uppercase">
               {group.title}
             </h2>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {projects.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}

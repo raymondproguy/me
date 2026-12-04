@@ -17,21 +17,24 @@ export function ProfileHeader() {
         }}
         aria-hidden
       />
-      <div className="relative mx-auto max-w-5xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-20">
+      <div className="relative mx-auto max-w-5xl px-5 pt-8 pb-8 sm:px-8 sm:pt-12 sm:pb-12">
         <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-(--color-good)/30 bg-(--color-good)/10 px-3 py-1 text-xs font-medium text-(--color-good)">
               <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
               {siteConfig.status}
             </p>
-            <h1 className="mt-5 font-(family-name:--font-serif) text-4xl leading-tight text-(--color-fg) sm:text-5xl">
+            <h1 className="mt-4 font-(family-name:--font-serif) text-4xl leading-tight text-(--color-fg) sm:text-5xl">
               {siteConfig.name}
             </h1>
-            <p className="mt-2 text-lg text-(--color-fg-muted)">{siteConfig.identity}</p>
-            <p className="mt-1 text-sm text-(--color-accent)">{siteConfig.tagline}</p>
+            <p className="mt-1 font-(family-name:--font-mono) text-sm text-(--color-fg-faint)">
+              @{siteConfig.nickname}
+            </p>
+            <p className="mt-3 text-lg text-(--color-fg-muted)">{siteConfig.identity}</p>
+            <p className="mt-1 text-sm text-(--color-accent)">{siteConfig.role}</p>
             <p className="mt-1 text-sm text-(--color-fg-faint)">{siteConfig.location}</p>
 
-            <div className="mt-7 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
                 href={`mailto:${siteConfig.email}`}
                 className="inline-flex items-center gap-2 rounded-md bg-(--color-fg) px-4 py-2 text-sm font-medium text-(--color-bg) transition-colors hover:bg-(--color-accent-fg)"

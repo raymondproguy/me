@@ -17,6 +17,10 @@ This note is deliberately plain about limits.
 - The JavaScript/TypeScript SDK, verified against a live API instance
 - Typebook, running in production, and the documentation site
 
+## In progress
+
+- The Python SDK and CSAX+ are not released yet. Both can be cloned and run locally.
+
 ## Not yet independently verified
 
 - There has been no external professional security audit. There is extensive automated and integration testing, but that is not the same assurance.

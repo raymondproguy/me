@@ -7,8 +7,8 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-(--color-border)">
-      <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+      <div className="mx-auto max-w-5xl px-5 py-9 sm:px-8">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div className="md:col-span-2">
             <p className="font-(family-name:--font-serif) text-lg text-(--color-fg)">{siteConfig.name}</p>
             <p className="mt-2 max-w-xs text-sm text-(--color-fg-muted)">{siteConfig.tagline}</p>
@@ -41,11 +41,11 @@ export function SiteFooter() {
           <FooterColumn title="CrydenSync" links={footerLinks.crydensync} />
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-(--color-border) pt-6 text-xs text-(--color-fg-faint) sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-(--color-border) pt-6 text-xs text-(--color-fg-faint) sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {siteConfig.name}
           </p>
-          <p>Founder of CrydenSync</p>
+          <p>{siteConfig.role}</p>
         </div>
       </div>
     </footer>

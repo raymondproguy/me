@@ -14,8 +14,10 @@ export type SocialLink = {
 export const siteConfig = {
   name: "Raymond Nicholas",
   shortName: "Raymond",
+  nickname: "raymondproguy",
   identity: "Backend Developer",
-  tagline: "Founder of CrydenSync, open-source identity and authentication infrastructure",
+  role: "Founder and Lead Developer, CrydenSync",
+  tagline: "Open-source, vendor-free identity and authentication infrastructure",
   location: "Otukpo, Benue State, Nigeria",
   status: "Open to backend software engineering internships",
 
@@ -36,8 +38,8 @@ export const siteConfig = {
 
   intro: [
     "I build backend systems, mostly the parts users never see: authentication, sessions, APIs and the command-line tools that operate them.",
-    "I founded CrydenSync, an open-source identity and authentication ecosystem you host yourself. It has a Go engine, an HTTP API, a JavaScript/TypeScript SDK, an admin CLI, a demo app and documentation.",
-    "I am a student at Benue State Polytechnic and in the learn2earn.ng and talentnation.ai bootcamp, and I am looking for a backend software engineering internship.",
+    "I am the founder and lead developer of CrydenSync, an open-source identity and authentication ecosystem you host yourself. It has a Go engine, an HTTP API, a JavaScript/TypeScript SDK, an admin CLI, a demo app and documentation, with a Python SDK and a graphical admin in progress.",
+    "I am a student at Benue State Polytechnic and in the learn2earn.ng and talentnation.ai bootcamp, and I am applying for a backend developer internship.",
   ],
 } as const;
 
@@ -46,7 +48,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    url: "https://www.linkedin.com/in/raymond-nicholas-218ba2359",
+    url: "https://www.linkedin.com/in/raymond-nicholas-70b166454",
   },
 ];
 

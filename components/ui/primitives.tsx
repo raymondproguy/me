@@ -16,7 +16,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={clsx("py-14 sm:py-20", className)}>
+    <section id={id} className={clsx("py-9 sm:py-12", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -101,10 +101,10 @@ export function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 className="font-(family-name:--font-serif) text-2xl text-(--color-fg) sm:text-3xl">{title}</h2>
-        {description && <p className="mt-2 max-w-xl text-(--color-fg-muted)">{description}</p>}
+        {description && <p className="mt-1.5 max-w-xl text-(--color-fg-muted)">{description}</p>}
       </div>
       {action}
     </div>

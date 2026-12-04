@@ -12,7 +12,7 @@ export default function NotesPage() {
   const notes = getAllNotes();
 
   return (
-    <Section className="pt-14">
+    <Section className="pt-8 sm:pt-10">
       <Eyebrow>Notes</Eyebrow>
       <h1 className="font-(family-name:--font-serif) text-3xl text-(--color-fg) sm:text-4xl">CrydenSync notes</h1>
       <p className="mt-3 max-w-xl text-(--color-fg-muted)">
@@ -29,7 +29,7 @@ export default function NotesPage() {
         is right.
       </p>
 
-      <div className="mt-10 max-w-2xl">
+      <div className="mt-8 max-w-2xl">
         {notes.map((note) => (
           <NoteCard key={note.slug} note={note} />
         ))}

@@ -33,7 +33,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   const { prev, next } = getAdjacentNotes(slug);
 
   return (
-    <article className="pb-20 pt-14">
+    <article className="pb-12 pt-8">
       <Container className="max-w-3xl">
         <Link href="/notes" className="text-sm text-(--color-fg-muted) hover:text-(--color-fg)">
           ← Notes
@@ -55,7 +55,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
         </div>
 
         <nav
-          className="mt-16 grid gap-4 border-t border-(--color-border) pt-8 sm:grid-cols-2"
+          className="mt-10 grid gap-4 border-t border-(--color-border) pt-8 sm:grid-cols-2"
           aria-label="More notes"
         >
           {prev ? (

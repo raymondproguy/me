@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
-    <Container className="flex min-h-[60vh] flex-col items-start justify-center py-20">
+    <Container className="flex min-h-[60vh] flex-col items-start justify-center py-14">
       <p className="font-(family-name:--font-mono) text-sm text-(--color-fg-faint)">404</p>
       <h1 className="mt-3 font-(family-name:--font-serif) text-3xl text-(--color-fg) sm:text-4xl">
         Nothing built here yet

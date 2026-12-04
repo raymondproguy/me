@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       )}
 
-      <Container className="pt-12">
+      <Container className="pt-8">
         <Link href="/projects" className="text-sm text-(--color-fg-muted) hover:text-(--color-fg)">
           ← Projects
         </Link>
@@ -105,12 +105,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {projectDemos[project.slug] && (
-          <div className="mt-10 max-w-2xl">
+          <div className="mt-6 max-w-2xl">
             <Terminal demo={projectDemos[project.slug]} />
           </div>
         )}
 
-        <div className="mt-12 max-w-2xl">
+        <div className="mt-8 max-w-2xl">
           <MarkdownContent source={project.content} />
         </div>
       </Container>

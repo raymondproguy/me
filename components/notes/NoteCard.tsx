@@ -5,7 +5,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <Link
       href={`/notes/${note.slug}`}
-      className="group flex items-start justify-between gap-4 border-b border-(--color-border) py-5 first:pt-0"
+      className="group flex items-start justify-between gap-4 border-b border-(--color-border) py-4 first:pt-0"
     >
       <div>
         <h3 className="text-(--color-fg) transition-colors group-hover:text-(--color-accent)">{note.title}</h3>

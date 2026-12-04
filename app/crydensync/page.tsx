@@ -32,7 +32,7 @@ const honest = [
 export default function CrydenSyncPage() {
   return (
     <>
-      <Section className="pt-14">
+      <Section className="pt-8 sm:pt-10">
         <Eyebrow>Open source</Eyebrow>
         <h1 className="font-(family-name:--font-serif) text-3xl text-(--color-fg) sm:text-5xl">CrydenSync</h1>
         <p className="mt-3 max-w-2xl text-lg text-(--color-fg-muted)">
@@ -107,7 +107,7 @@ export default function CrydenSyncPage() {
                     {c.kind === "Docs" ? "Open docs" : "GitHub"} ↗
                   </Link>
                 ) : (
-                  <span className="text-xs text-(--color-fg-faint)">Not public yet</span>
+                  <span className="text-xs text-(--color-fg-faint)">Not published yet</span>
                 )}
               </div>
             </div>

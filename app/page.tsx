@@ -9,10 +9,29 @@ import { siteConfig, socialLinks, crydenSyncLinks } from "@/data/site.config";
 import { principles } from "@/data/crydensync";
 
 const skills: { label: string; items: string[] }[] = [
-  { label: "Languages", items: ["Go", "JavaScript", "TypeScript", "HTML and CSS (basics)"] },
-  { label: "Databases", items: ["PostgreSQL", "MongoDB"] },
-  { label: "Systems and deployment", items: ["Linux", "Vercel", "Railway", "pxxl.app"] },
-  { label: "Backend focus", items: ["Authentication", "Sessions and tokens", "HTTP APIs", "Command-line tools"] },
+  { label: "Languages", items: ["Go", "TypeScript", "JavaScript", "SQL"] },
+  {
+    label: "Authentication and security",
+    items: [
+      "JWT and rotating refresh tokens",
+      "Sessions",
+      "TOTP and passkeys (WebAuthn)",
+      "Magic links and OAuth",
+      "bcrypt and Argon2id",
+      "Lockout and rate limiting",
+      "Audit logging",
+    ],
+  },
+  {
+    label: "APIs",
+    items: ["Versioned REST", "Consistent error codes", "CORS", "API keys for service-to-service auth", "Webhooks"],
+  },
+  { label: "Databases", items: ["PostgreSQL", "SQLite", "MongoDB", "Schema migrations", "Storage interfaces"] },
+  {
+    label: "Architecture and tooling",
+    items: ["Interface-driven design", "Go command-line tools", "SDK design", "Automated and integration tests", "CI smoke tests"],
+  },
+  { label: "Systems and deployment", items: ["Linux", "Docker", "Vercel", "Railway", "pxxl.app", "Git and GitHub"] },
 ];
 
 export default function HomePage() {
@@ -23,7 +42,7 @@ export default function HomePage() {
     <>
       <ProfileHeader />
 
-      <Section className="py-14 sm:py-16">
+      <Section className="py-8 sm:py-10">
         <div className="max-w-2xl space-y-5 text-[15px] leading-relaxed text-(--color-fg-muted) sm:text-base">
           {siteConfig.intro.map((p, i) => (
             <p key={i}>{p}</p>
@@ -41,7 +60,7 @@ export default function HomePage() {
             </ButtonLink>
           }
         />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {featured.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
@@ -70,14 +89,17 @@ export default function HomePage() {
       </Section>
 
       <Section className="border-t border-(--color-border)">
-        <SectionHeading title="Skills" />
-        <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+        <SectionHeading
+          title="Backend skills"
+          description="What I have practised building CrydenSync, and what I bring to a backend internship."
+        />
+        <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group.label}>
               <dt className="text-xs font-medium tracking-[0.14em] text-(--color-fg-faint) uppercase">
                 {group.label}
               </dt>
-              <dd className="mt-2 text-(--color-fg-muted)">{group.items.join(" · ")}</dd>
+              <dd className="mt-1.5 text-sm leading-relaxed text-(--color-fg-muted)">{group.items.join(" · ")}</dd>
             </div>
           ))}
         </dl>
